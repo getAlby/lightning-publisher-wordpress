@@ -26,7 +26,9 @@ abstract class LNP_SettingsPage
         $this->options     = array();
         $this->form_fields = array();
 
-        $this->set_translations();
+        add_action('init', function () {
+            $this->set_translations();
+        });
         $this->set_options();
 
         add_action('admin_menu', array($this, 'init_page'), 20);
